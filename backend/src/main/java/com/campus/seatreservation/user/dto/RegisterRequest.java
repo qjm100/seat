@@ -3,7 +3,7 @@ package com.campus.seatreservation.user.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;;
+import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
         @NotBlank(message = "学号不能为空")
@@ -20,7 +20,8 @@ public record RegisterRequest(
         String email,
 
         @NotBlank(message = "密码不能为空")
-        @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[a-zA-Z\\d]{8,}$", message = "至少8个字符，至少1个大写字母，1个小写字母和1个数字")
+        @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[a-zA-Z\\d]{8,64}$",
+                 message = "至少8个字符，至少1个大写字母，1个小写字母和1个数字")
         String password
 ) {
 
